@@ -1,4 +1,4 @@
-# Dotfiles backup — ignore noise
+
 *.AppImage
 *.xcf
 *.log
@@ -22,8 +22,8 @@ node_modules/
 *.o
 *.d
 *.pyc
-# Backups created by install.sh
+
 .dotfiles-backup-*/
-# OS
+
 .DS_Store
 Thumbs.db
