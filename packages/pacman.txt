@@ -110,3 +110,9 @@ xf86-video-nouveau 1.0.18-1
 yay 13.0.1-1
 yay-debug 13.0.1-1
 zram-generator 1.2.1-1
+docker 28.1.0-1
+nvtop 3.1.0-1
+glances 4.4.4-1
+tmux 3.5a-1
+git-lfs 3.6.1-1
+pipx 1.5.0-1

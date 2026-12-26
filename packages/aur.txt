@@ -13,3 +13,5 @@ spotify 1:1.3.4.258-2
 wlogout 1.2.2-0
 yay 13.0.1-1
 yay-debug 13.0.1-1
+tailscale-bin 1.74.0-1
+uv 0.6.4-1
