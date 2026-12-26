@@ -11,13 +11,7 @@
 #   ./install.sh --all    # non-interactive, do everything
 #   ./install.sh --help   # show help
 #
-# SAFETY:
-#   * Existing files/dirs are backed up to ~/.dotfiles-backup-<timestamp>/
-#     before anything is overwritten.
-#   * Nothing is deleted — only renamed out of the way, then symlinked.
-#   * This script only reads from ~/dotfiles and writes to ~ and ~/.config.
-#   * Review the script before running it on a machine that isn't yours.
-#
+
 
 set -euo pipefail
 
