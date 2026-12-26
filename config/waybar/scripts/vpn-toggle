@@ -1,0 +1,56 @@
+#!/bin/bash
+
+VPN_NAME="vpn_source_singapore"
+VPN_UUID="6692bcc7-95b8-4391-8eff-d1fefab92e0a"  # UUID of the working connection
+ICON_PATH="/usr/share/icons/Adwaita/24x24/status/network-vpn.png"  # Adjust if needed
+
+# Function to check if VPN is active
+is_vpn_active() {
+    nmcli -t -f NAME,STATE connection show --active 2>/dev/null | grep -q "^$VPN_NAME:activated"
+}
+
+# Function to send notification
+send_notification() {
+    local title="$1"
+    local body="$2"
+    local urgency="${3:-normal}"
+    notify-send -u "$urgency" -i "$ICON_PATH" "$title" "$body" 2>/dev/null || true
+}
+
+# Function to toggle VPN
+toggle_vpn() {
+    if is_vpn_active; then
+        nmcli connection down "$VPN_UUID" 2>/dev/null
+        sleep 1  # Give time for disconnection
+        if ! is_vpn_active; then
+            send_notification "VPN Disconnected" "Your VPN connection has been turned off."
+        else
+            send_notification "VPN Disconnect Failed" "Failed to disconnect VPN." "critical"
+        fi
+    else
+        nmcli connection up "$VPN_UUID" 2>/dev/null
+        sleep 2  # Give time for connection
+        if is_vpn_active; then
+            send_notification "VPN Connected" "Your VPN connection has been turned on."
+        else
+            send_notification "VPN Connect Failed" "Failed to connect VPN." "critical"
+        fi
+    fi
+}
+
+# Handle click events
+case "$1" in
+    --toggle)
+        toggle_vpn
+        ;;
+    *)
+        # Return status for waybar - plain text only as requested
+        if is_vpn_active; then
+            # VPN is active
+            echo "VPN is connected"
+        else
+            # VPN is inactive
+            echo "VPN is disconnected"
+        fi
+        ;;
+esac

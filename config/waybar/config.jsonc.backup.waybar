@@ -1,0 +1,104 @@
+{
+    "layer": "top",
+    "position": "top",
+    "exclusive": false, // "true" to take a space instead
+    "height": 27,
+    "spacing": 1,
+
+    "modules-left": ["cpu", "custom/gpu", "memory", "temperature", "battery"],
+    "modules-center": ["clock"],
+    "modules-right": ["mpris", "pulseaudio", "bluetooth", "network", "custom/power", "custom/vpn"],
+
+    "cpu": {
+        "format": "CPU {usage}%",
+        "interval": 2
+    },
+
+    "memory": {
+        "format": "RAM {percentage}%",
+        "tooltip-format": "{used} / {total}GiB",
+        "interval": 2
+    },
+
+    "custom/gpu": {
+        "exec": "~/.config/waybar/scripts/gpu_usage.sh",
+        "interval": 2,
+        "format": "GPU {}%",
+        "tooltip-format": "Skylake-H GT2: {}%"
+    },
+    
+    "temperature": {
+        "hwmon-path": "/sys/class/hwmon/hwmon5/temp1_input",
+        "critical-threshold": 80,
+        "format": " {temperatureC}°C",
+        "format-critical": " {temperatureC}°C",
+        "tooltip": true,
+        "tooltip-format": "CPU Temp: {temperatureC}°C",
+        "interval": 2,
+        "on-click": "~/.config/waybar/scripts/toggle-gammastep"
+    },
+    "battery": {
+        "format": "{capacity}% {icon}",
+        "format-icons": ["", "", "", "", ""],
+        "states": [
+            {"threshold": 0, "icon": ""},
+            {"threshold": 20, "icon": ""},
+            {"threshold": 40, "icon": ""},
+            {"threshold": 60, "icon": ""},
+            {"threshold": 80, "icon": ""}
+        ],
+        "tooltip": true,
+        "tooltip-format": "Battery: {capacity}% ({time} remaining)",
+        "interval": 5,
+        "on-click": "~/.config/waybar/scripts/battery-info"
+    },
+
+    "clock": {
+        "format": "{:%H:%M}",
+        "tooltip-format": "<tt>{:%a %d %b %Y}</tt>"
+    },
+
+    "mpris": {
+        "format": "{title} - {artist}",
+        "format-paused": "{title} - {artist}",
+        "max-length": 50,
+        "tooltip": false,
+        "interval": 2
+    },
+
+    "pulseaudio": {
+        "format": "{icon}  {volume}%",
+        "format-muted": "Muted",
+        "format-icons": {
+            "default": ["", "", ""]
+        },
+        "tooltip": false,
+        "on-click": "pavucontrol",
+        "on-click-right": "wpctl set-mute @DEFAULT_AUDIO_SINK@ toggle"
+    },
+
+    "custom/power": {
+        "format": "⏻",
+        "tooltip": false,
+        "on-click": "wlogout -b 1 -c 20 -r 20 -L 1700 -R 1700 -T 325 -B 325"
+    },
+    "custom/vpn": {
+        "exec": "~/.config/waybar/scripts/vpn-toggle",
+        "interval": 5,
+        "tooltip": true,
+        "on-click": "~/.config/waybar/scripts/vpn-toggle --toggle"
+    },
+    "bluetooth": {
+        "format": "",
+        "tooltip": true,
+        "on-click": "overskride"
+    },
+
+    "network": {
+        "interface": "wlp0s20f3",
+        "format-wifi": "📶 {icon}",
+        "format-ethernet": "🌐 {icon}",
+        "format-disconnected": "❌ {icon}",
+        "tooltip": true
+    }
+}

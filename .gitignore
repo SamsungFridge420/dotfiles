@@ -1,0 +1,29 @@
+# Dotfiles backup — ignore noise
+*.AppImage
+*.xcf
+*.log
+*.tmp
+*.bak
+*.save
+*.save.1
+*.backup
+*.backup2
+*.nmap
+*.gnmap
+*.xml
+.key
+.crt
+.*.swp
+.*.swo
+__pycache__/
+*.pyc
+node_modules/
+.target/
+*.o
+*.d
+*.pyc
+# Backups created by install.sh
+.dotfiles-backup-*/
+# OS
+.DS_Store
+Thumbs.db

@@ -1,0 +1,5 @@
+[appearance]
+background = "#00000000"
+
+[behavior]
+no_preview = false

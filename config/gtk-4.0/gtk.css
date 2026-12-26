@@ -1,0 +1,91 @@
+/* Fixed GTK 4.0 CSS - Proper dark theme that respects application styling */
+
+/* Dark theme for window chrome and controls */
+window,
+.background,
+headerbar,
+.sidebar,
+.view,
+.titlebar,
+notebook,
+menu,
+popover,
+.toolbar {
+    background-color: #000000;
+    background-image: none;
+}
+
+/* Text colors for chrome elements - ensure visibility on dark backgrounds */
+/* These are typically controlled by the theme, not applications */
+window .label,
+window .button,
+window .entry,
+window .tooltip,
+window .menuitem,
+window .checkbutton,
+window .radiobutton,
+window .togglebutton,
+window menubar,
+window toolbar,
+window statusbar,
+window .titlebar .label,
+window .headerbar .title,
+window .headerbar .subtitle {
+    color: #ffffff !important;
+}
+
+/* Keep entry/textview text readable - but allow applications to set colors for content */
+window entry,
+window textview,
+window spinbutton,
+window .combobox-entry {
+    color: #ffffff !important;
+    background-color: #000000 !important;
+}
+
+/* Link colors in chrome */
+window .link {
+    color: #4a90e2 !important;
+}
+
+/* Hover/active states for better UX */
+window .button:hover,
+window .button:active,
+window .button:focused,
+window .button:checked {
+    background-color: rgba(255, 255, 255, 0.1) !important;
+}
+
+/* Menu item hover states */
+window .menuitem:hover,
+window .menuitem:active,
+window .menuitem:focused {
+    background-color: rgba(255, 255, 255, 0.1) !important;
+}
+
+/* Treeview and list styling */
+window treeview,
+window .treeview.view {
+    background-color: #000000 !important;
+    color: #ffffff !important;
+}
+
+window treeview:hover,
+window treeview:selected {
+    background-color: rgba(255, 255, 255, 0.1) !important;
+}
+
+/* But don't force text color on generic elements that applications might style */
+.label,
+.button,
+.entry,
+.tooltip,
+.menuitem,
+.checkbutton,
+.radiobutton,
+.togglebutton,
+.textview,
+.treeview {
+    /* Let applications control these unless they're in window chrome */
+    /* The window-prefixed rules above will take precedence for chrome elements */
+}

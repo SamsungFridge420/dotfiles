@@ -1,0 +1,54 @@
+// ltmnight Palette for Rofi - Modified to match Waybar color scheme
+
+* {
+    ltmnight0: #141414; /* Background - matches Waybar rgba(20,20,20,1.0) */
+    ltmnight1: #1e1e1e; /* Current Line / Secondary Background - slightly lighter */
+    ltmnight2: #ffffff; /* Foreground Text - pure white to match Waybar */
+    ltmnight3: #b0b0b0; /* Comment / Faded Foreground - medium gray */
+    ltmnight4: #ff5555; /* Red / Errors - matches Waybar critical temperature */
+    ltmnight5: #ffb86c; /* Orange / Warnings - kept for visibility */
+    ltmnight6: #f1fa8c; /* Yellow / Warnings - kept for visibility */
+    ltmnight7: #4CAF50; /* Green / Success - changed to match Waybar VPN active */
+    ltmnight8: #b0b0b0; /* Gray / Info - changed from cyan to match Waybar monochrome scheme */
+    ltmnight9: #4CAF50; /* Green / Accents - changed from purple to match Waybar success/active color */
+    ltmnight10: #ff79c6; /* Pink / Accents - kept for visibility */
+    ltmnight11: #a0a0a0; /* Gray / Placeholders - changed from bluish gray to match Waybar monochrome scheme */
+
+
+    // Rofi Color Mappings to ltmnight Palette
+    background: rgba(20, 20, 20, 0.9);
+    foreground: @ltmnight2;
+
+    primary: @ltmnight9;
+    accent:  @ltmnight10;
+    on-primary: @ltmnight2;
+
+    primary-fixed: @ltmnight1;
+    on-primary-fixed: @ltmnight2;
+
+    selection: rgba(30, 30, 30, 0.5);
+    on-selection: @ltmnight2;
+
+    error: @ltmnight4;
+    on-error: @ltmnight2;
+
+    surface: rgba(20, 20, 20, 0.9);
+    on-surface: @ltmnight2;
+
+    outline: @ltmnight3;
+    shadow: rgba(0, 0, 0, 0.5);
+
+    highlight: @ltmnight6;
+
+    prompt: @ltmnight11;
+    placeholder: @ltmnight11;
+
+    message-background: transparent;
+    message-border: @ltmnight8;
+    message-text: @ltmnight8;
+
+    error-message: @ltmnight4;
+    warning-message: @ltmnight5;
+    success-message: @ltmnight7;
+    info-message: @ltmnight8;
+}

@@ -1,0 +1,24 @@
+# Configuration for single background image
+
+[global]
+fps = 120
+debug = false
+duration = 1.0
+vsync = false
+easing = cubic
+
+[global.parallax.sources]
+workspace.weight = 0.1
+cursor.weight = 0.1
+
+[global.parallax.max_offset_px]
+x = 0
+y = 0
+
+# Single layer - just the background
+[[global.layers]]
+path = "/home/icarus/Pictures/Wallpapers/icarus_mountain_background.png"
+scale = 1.0
+opacity = 1.0
+shift_multiplier = { x = 0, y = 0 }
+max_offset_px = { x = 0, y = 0 }

@@ -1,0 +1,15 @@
+hyprexpose-git r45.9d74169-1
+hyprlax-bin 2.2.5-1
+libayatana-appindicator-glib 2.0.3-1
+libayatana-appindicator-glib-debug 2.0.3-1
+opera 134.0.5954.66-1
+overskride-bin 0.6.6-1
+overskride-bin-debug 0.6.6-1
+paru 2.1.0-2
+paru-debug 2.1.0-2
+spicetify-cli 2.45.3-1
+spicetify-cli-debug 2.45.3-1
+spotify 1:1.3.4.258-2
+wlogout 1.2.2-0
+yay 13.0.1-1
+yay-debug 13.0.1-1

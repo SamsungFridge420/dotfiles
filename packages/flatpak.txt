@@ -1,0 +1,17 @@
+Steam	com.valvesoftware.Steam	1.0.0.85	stable	system
+Obsidian	md.obsidian.Obsidian	1.14.4	stable	user
+Freedesktop Platform	org.freedesktop.Platform	freedesktop-sdk-25.08.16	25.08	system
+Freedesktop Platform	org.freedesktop.Platform	freedesktop-sdk-26.08.2	26.08	user
+i386	org.freedesktop.Platform.Compat.i386		25.08	system
+Mesa	org.freedesktop.Platform.GL.default	26.1.6	25.08	system
+Mesa (Extra)	org.freedesktop.Platform.GL.default	26.1.6	25.08-extra	system
+Mesa	org.freedesktop.Platform.GL.default	26.2.2	26.08	user
+Mesa (Extra)	org.freedesktop.Platform.GL.default	26.2.2	26.08-extra	user
+Mesa	org.freedesktop.Platform.GL32.default	26.1.6	25.08	system
+Mesa (Extra)	org.freedesktop.Platform.GL32.default	26.1.6	25.08-extra	system
+Intel VAAPI driver	org.freedesktop.Platform.VAAPI.Intel		25.08	system
+Intel VAAPI driver	org.freedesktop.Platform.VAAPI.Intel		26.08	user
+i386	org.freedesktop.Platform.VAAPI.Intel.i386		25.08	system
+Codecs Extra Extension	org.freedesktop.Platform.codecs-extra		25.08-extra	system
+Codecs Extra Extension	org.freedesktop.Platform.codecs-extra		26.08-extra	user
+i386	org.freedesktop.Platform.codecs_extra.i386		25.08-extra	system

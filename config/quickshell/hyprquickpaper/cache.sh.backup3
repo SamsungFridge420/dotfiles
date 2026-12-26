@@ -1,0 +1,69 @@
+#!/usr/bin/env bash
+
+CONFIG="$1/config.json"
+
+wallpaper_path=$(jq -r '.wallpaper_path' "$CONFIG")
+cache_path=$(jq -r '.cache_path' "$CONFIG")
+cache_batch_size=$(jq -r '.cache_batch_size' "$CONFIG")
+
+mkdir -p "$cache_path"
+
+echo "Wallpaper path: $wallpaper_path"
+echo "Cache path: $cache_path"
+
+# Process all files in wallpaper directory
+find "$wallpaper_path" -type f | while read -r file; do
+    filename=$(basename "$file")
+    out="$cache_path/$filename"
+    
+    # Skip if thumbnail already exists
+    if [[ -f "$out" ]]; then
+        continue
+    fi
+    
+    echo "Generating thumbnail for $filename"
+    
+    # Check if it's a preset file
+    if [[ "$filename" == *.preset ]]; then
+        # Get the TOML file path from the preset file
+        toml_path=$(cat "$file")
+        
+        # Check if the TOML file exists
+        if [[ -f "$toml_path" ]]; then
+            # Extract ALL layer paths and use the LAST one (top layer)
+            all_layer_paths=$(grep 'path =' "$toml_path" | sed -e 's/^.*path = //' -e 's/[" ]*//g' -e 's/#.*$//')
+            top_layer_path=$(echo "$all_layer_paths" | tail -1)
+            
+            # Check if we got a valid path and the file exists
+            if [[ -n "$top_layer_path" && -f "$top_layer_path" ]]; then
+                # Use the top layer's image for the thumbnail
+                magick "$top_layer_path" -thumbnail x500 -strip -quality 85 "png:$out" &
+                echo "Using top layer from preset: $top_layer_path"
+            else
+                # Fallback to the original method if we can't extract the path
+                preset_name="${filename%.preset}"
+                magick -size 500x500 xc:#4a90e2 -gravity center -fill white -pointsize 36 -annotate +0+0 "$preset_name" -strip -quality 85 "png:$out" &
+                echo "Fallback: Creating preset thumbnail for $preset_name"
+            fi
+        else
+            # Fallback if TOML file doesn't exist
+            preset_name="${filename%.preset}"
+            magick -size 500x500 xc:#4a90e2 -gravity center -fill white -pointsize 36 -annotate +0+0 "$preset_name" -strip -quality 85 "png:$out" &
+            echo "Fallback: TOML not found, creating preset thumbnail for $preset_name"
+        fi
+    else
+        # Regular image file - create thumbnail
+        magick "$file" -thumbnail x500 -strip -quality 85 "png:$out" &
+    fi
+    
+    # Limit concurrent jobs if batch_size > 0
+    if (( cache_batch_size > 0 )); then
+        while (( $(jobs -rp | wc -l) >= cache_batch_size )); do
+            wait -n
+        done
+    fi
+done
+
+wait
+
+echo "Thumbnail generation complete."

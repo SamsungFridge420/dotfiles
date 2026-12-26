@@ -1,0 +1,50 @@
+# Configuration for multi-layer parallax wallpaper with cursor tracking
+
+[global]
+fps = 120
+debug = true
+duration = 1.0
+vsync = false
+easing = cubic
+
+[global.parallax.sources]
+workspace.weight = 0.1
+cursor.weight = 0.1
+
+[global.parallax.max_offset_px]
+# Global defaults (used when layer doesn't specify its own)
+x = 70
+y = 50
+
+# Layers are rendered back -> front
+[[global.layers]]
+path = "/home/icarus/Pictures/Wallpapers/icarus_mountain_background.png"  # farthest background
+scale = 1.0
+opacity = 1.0
+shift_multiplier = { x = 0.05, y = 0.05 }
+# Per-layer max offset: Background moves subtly (max 25px X, 20px Y)
+max_offset_px = { x = 20, y = 20 }
+
+[[global.layers]]
+path = "/home/icarus/Pictures/Wallpapers/03_midground.png"  # midground
+scale = 1.0
+opacity = 1.0
+shift_multiplier = { x = 0.15, y = 0.15 }
+# Per-layer max offset: Midground moves moderately (max 40px X, 30px Y)
+max_offset_px = { x = 25, y = 20 }
+
+[[global.layers]]
+path = "/home/icarus/Pictures/Wallpapers/02_foreground.png"  # foreground
+scale = 1.0
+opacity = 1.0
+shift_multiplier = { x = 0.5, y = 0.5 }
+# Per-layer max offset: Foreground moves more (max 60px X, 50px Y)
+max_offset_px = { x = 85, y = 60 }
+
+[[global.layers]]
+path = "/home/icarus/Pictures/Wallpapers/01_icarus_character.png"  # character (closest)
+scale = 1.0
+opacity = 1.0
+shift_multiplier = { x = 10, y = 10 }
+# Per-layer max offset: Character moves most
+max_offset_px = { x = 200, y = 300 }

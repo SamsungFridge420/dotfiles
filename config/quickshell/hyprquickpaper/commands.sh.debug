@@ -1,0 +1,33 @@
+#!/bin/bash
+# Handle wallpaper preset files or fallback to regular images
+
+FILE_PATH="$1"
+
+# Check if file exists
+if [ ! -f "$FILE_PATH" ]; then
+    notify-send "Error" "Wallpaper preset file not found: $FILE_PATH" -u critical
+    exit 1
+fi
+
+# Check if it's a preset file (ending with .preset)
+if [[ "$FILE_PATH" == *.preset ]]; then
+    # Read the preset file to get the hyprlax config path
+    CONFIG_PATH=$(cat "$FILE_PATH")
+    
+    # Check if config file exists
+    if [ ! -f "$CONFIG_PATH" ]; then
+        notify-send "Error" "Hyprlax config not found: $CONFIG_PATH" -u critical
+        exit 1
+    fi
+    
+    # Kill any existing hyprlax processes
+    pkill hyprlax >/dev/null 2>&1
+    
+    # Start hyprlax with the preset configuration
+    hyprlax -c "$CONFIG_PATH" &
+    
+    notify-send "Wallpaper Changed" "Loaded preset: $(basename "$FILE_PATH" .preset)" -t 2000
+else
+    # Fallback to original behavior for image files
+    awww img "$FILE_PATH" -t random --transition-duration 0.5
+fi

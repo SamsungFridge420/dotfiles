@@ -1,0 +1,40 @@
+{
+  "logo": {
+    "source": "/home/icarus/Pictures/fastfetch-ascii-art.png",
+    "type": "chafa"
+  },
+  "display": {
+    "separator": "  ",
+    "key": {
+      "paddingLeft": 2,
+      "paddingRight": 1
+    }
+  },
+  "colors": {
+    "title": [220, 220, 220],
+    "separator": [120, 120, 120],
+    "label": [180, 180, 180],
+    "value": [255, 255, 255]
+  },
+  "modules": [
+    "title",
+    "separator",
+    "host",
+    "os",
+    "kernel",
+    "uptime",
+    "packages",
+    "shell",
+    "resolution",
+    "de",
+    "wm",
+    "wmtheme",
+    "theme",
+    "icons",
+    "terminal",
+    "cpu",
+    "gpu",
+    "memory",
+    "disk"
+  ]
+}
