@@ -68,7 +68,7 @@ first iteration of my Arch hyprland setup: ICARUS
 
 ```bash
 
-git clone https://github.com/<your-username>/dotfiles.git ~/dotfiles
+git clone https://github.com/SamsungFridge420/dotfiles.git ~/dotfiles
 cd ~/dotfiles
 
 
@@ -88,24 +88,9 @@ this does the following:
 
 existing files are renamed out of the way first instead of being disabled
 
-## Packages
 
-Install everything manually (or via the installer):
 
-```bash
-# Official repos
-sudo pacman -S --needed - < packages/pacman.txt
-
-# AUR (requires yay)
-yay -S --needed - < packages/aur.txt
-
-# Flatpaks — see packages/flatpak.txt
-
-# pip
-pip install --user -r packages/pip.txt
-```
-
-## Setup
+## setup
 
 ```bash
 cd ~/dotfiles
