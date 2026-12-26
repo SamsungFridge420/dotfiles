@@ -1,10 +1,49 @@
 # dotfiles
 
-Full backup of my Arch Linux Hyprland desktop setup. Includes window manager, bar, terminal, launcher, wallpapers, shell config, and package lists.
+first iteration of my Arch hyprland setup: ICARUS
 
-## What's included
+              @@                                                                                   
+             @@@@               *:                                                                 
+              -=**@            #-@                                                                 
+               #*.+-@@       @*%                                                                   
+             @  #% =::@    @@@                                                   @@                
+          @**@   =* -::@                                              @@       +.@                 
+        @*@       @# =#@* @@          @                           @*=*       +:-@                  
+                @  #=#@.@-%.@       @ @                         @-+      @@@*#                     
+                 %=@@= @% % @#     #.@    @*@                  @             @@:=#@                
+                 @@ -@ -#:% :+*@ @#%      @-:*                              @@-:@@. -@             
+                  @=-=@** -%%= =           @-- #  @%                      @@%@%@  @@= =            
+                    @ =@#:+ :#:=           %@@@  =#+@                      * -@   =.@ @@           
+                      @+=#=:=+ %@        @    @: @   @@                    *@  @@ # # @+           
+                   *@  @@*@%+: : :    %-%      @:#  * +@                 %@   @@  *.+=**@          
+                   # @   @%##: +*  @ #:         @=: + : + =@                  :# @ #* % %          
+                    #:%   = *#++==:-:           @=   @# =  @    %@#=:        :-@#@ #::@ @          
+                      @@   @==#@#* == +=        @: . @.    #   @@+%%**#    @-@  @ =+ :% =          
+                            @==###%+ :=  @      @@:   ==   =@ @@=  =@@@@  @  @@**-+*.-= :@         
+                             @ -*@**# :   :@     @@    *   =@ @@@@@% +%@    @ #.-=%-:#+ =          
+                              @--=#*=%*@# : =+@% @@#     + -@@#@@@@@%:#@    .:= @ @-+:* +          
+                               @#=*#.#@@.=.:   -=*@@  . :@#@@@%@@@@@@@@    @ =:**@@::: :@          
+                           @=*- %=- - *@    #  - + ==    = *= =#@@@@@@  @:@ @**%@+-#.*             
+                          @:@@@@@%: #=  ##=##@:==:=  .  -:.#*#+#:@@    @@*=% *#@+%#=--:@           
+                         @+@%@@@#@*:. @-@#:  .=+   -      ==      -@  @=#=@%@%%@@#@#  @            
+                       @+=#@@@%@@@+=#@++@@@@@+@#@@=  -.   :    :    .@+=@@@=@@#   . :@             
+                      @= ::@@@   @@@:+%@**@#@@@@@@@= =:=##:        +#@@@:     .:+*@@               
+                     @=:  #:=       @@@@: #*@@@@@@@%::@@#:  - :+#=.= -+=-.-###%%+%@                
+                    @@. :+*@            @@@@@@@#@@@@@@@-=  =. =@%@:*-=*#=:::=@@                    
+                   @=  #@                     @@@@@@@@@@@@@@@@@@@%=:%@@@@@@@                       
+               @@@@ .@@                              @@@        @:  :@                             
+             @* -:-@=-                                          @@*  @                             
+                @@@%-#                                           @+=   @                           
+                                                                  @@+*  =                          
+                                                                     @@#- -: *@                    
+                                                                        @%@=:@                     
+                                                                             @@                    
 
-| Category | Contents |
+
+
+## whats included
+
+| category | Contents |
 |---|---|
 | **Window manager** | `config/hypr/` — Hyprland 0.56.2 Lua config (`hyprland.lua`, `keybinds.lua`, `rules.lua`, `hyprlock.conf`, `scripts/`, `lua/`) |
 | **Wallpaper engine** | `config/hyprlax/` — Hyprlax 4-layer parallax config, sets, presets, `switch_wallpaper.sh` |
@@ -18,29 +57,28 @@ Full backup of my Arch Linux Hyprland desktop setup. Includes window manager, ba
 | **bin** | `bin/` — Spicetify custom apps, extensions, themes, JS helpers |
 | **Packages** | `packages/` — `pacman.txt`, `aur.txt`, `flatpak.txt`, `pip.txt` |
 
-## Hardware-specific items (review before using on another machine)
+## specific items you may need to change for your specific device
 
 - `config/hypr/hyprland.lua` — monitor name `eDP-1` (laptop display)
 - `config/waybar/config.jsonc` — `hwmon-path` for temperature, `interface: "wlp0s20f3"` for network
 - `config/fastfetch/config.jsonc` — references `/home/icarus/Pictures/fastfetch-ascii-art.png` (update path if your username differs)
 - Absolute paths throughout (`/home/icarus/...`) — replace with your actual username
 
-## Installation
+## installation process
 
 ```bash
-# Clone this repo
+
 git clone https://github.com/<your-username>/dotfiles.git ~/dotfiles
 cd ~/dotfiles
 
-# Run the installer (interactive — asks before each section)
+
 chmod +x install.sh
 ./install.sh
 
-# Or run everything non-interactively
-./install.sh --all
+
 ```
 
-What the installer does:
+this does the following:
 1. Backs up any existing config files to `~/.dotfiles-backup-<timestamp>/`
 2. Symlinks `~/dotfiles/config/*` into `~/.config/`
 3. Symlinks `~/dotfiles/home/*` into `~`
@@ -48,7 +86,7 @@ What the installer does:
 5. Symlinks `~/dotfiles/bin/*` into `~/bin/`
 6. Optionally installs packages from `packages/` lists
 
-Nothing is deleted — existing files are renamed out of the way first.
+existing files are renamed out of the way first instead of being disabled
 
 ## Packages
 
@@ -67,7 +105,7 @@ yay -S --needed - < packages/aur.txt
 pip install --user -r packages/pip.txt
 ```
 
-## GitHub setup
+## Setup
 
 ```bash
 cd ~/dotfiles
@@ -79,13 +117,7 @@ git branch -M main
 git push -u origin main
 ```
 
-## What's NOT included
+## NOT INCLUDED
 
-- **Spicetify binary** (~11 MB) — reinstall via `spicetify-cli` package
-- **Private keys / certs** — `~/.gnupg/`, `~/.pki/`, `*.key`, `certificate.crt`, `private.key` were excluded
-- **Cache / AppImages / build artifacts** — `.cache/`, `.var/`, `*.AppImage`, `squashfs-root/`, `node_modules/`, `*.o` files
-- **`~/hyprlax/` source repo** — that's the hyprlax project itself, not your personal config
-
-## License
-
-Personal config backup. Use at your own risk.
+- **Spicetify** (~11 MB) — install via `spicetify-cli` 
+- **private keys / vpn information** — `~/.gnupg/`, `~/.pki/`, `*.key`, `certificate.crt`, `private.key` 
