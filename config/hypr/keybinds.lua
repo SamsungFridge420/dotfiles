@@ -106,3 +106,11 @@ hl.bind("XF86AudioMute", hl.dsp.exec_cmd("wpctl set-mute @DEFAULT_AUDIO_SINK@ to
 hl.bind("XF86AudioPlay", hl.dsp.exec_cmd("playerctl play-pause"), { locked = true })
 hl.bind("XF86AudioNext", hl.dsp.exec_cmd("playerctl next"), { locked = true })
 hl.bind("XF86AudioPrev", hl.dsp.exec_cmd("playerctl previous"), { locked = true })
+
+-- Brightness: F5 down, F6 up (no Fn needed)
+hl.bind("F5", hl.dsp.exec_cmd("/home/icarus/.config/hypr/scripts/brightness.sh down"), { locked = true, repeating = true })
+hl.bind("F6", hl.dsp.exec_cmd("/home/icarus/.config/hypr/scripts/brightness.sh up"), { locked = true, repeating = true })
+
+-- Also bind standard XF86 brightness keys (some laptops send these instead of raw F-keys)
+hl.bind("XF86MonBrightnessDown", hl.dsp.exec_cmd("/home/icarus/.config/hypr/scripts/brightness.sh down"), { locked = true, repeating = true })
+hl.bind("XF86MonBrightnessUp", hl.dsp.exec_cmd("/home/icarus/.config/hypr/scripts/brightness.sh up"), { locked = true, repeating = true })
