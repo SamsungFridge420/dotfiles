@@ -7,9 +7,9 @@
 # USAGE:
 #   cd ~/dotfiles
 #   chmod +x install.sh
-#   ./install.sh          # interactive (asks before each section)
-#   ./install.sh --all    # non-interactive, do everything
-#   ./install.sh --help   # show help
+#   ./install.sh         
+#   ./install.sh --all    
+#   ./install.sh --help   
 #
 
 
@@ -27,7 +27,6 @@ warn()  { printf '  \033[1;33m[!]\033[0m %s\n' "$*"; }
 err()   { printf '  \033[1;31m[x]\033[0m %s\n' "$*" >&2; }
 
 ask_yn() {
-    # $1 = prompt, returns 0 (yes) or 1 (no)
     if [[ "$NONINTERACTIVE" -eq 1 ]]; then
         return 0
     fi
@@ -36,11 +35,10 @@ ask_yn() {
     [[ "$ans" =~ ^[Yy]$ ]]
 }
 
-# Back up an existing path if it exists and isn't already a symlink into dotfiles.
+# backs up existing path if it is present and isnt a symlink into .dotfiles
 backup_if_needed() {
     local target="$1"
     if [[ -e "$target" || -L "$target" ]]; then
-        # If it's already a symlink pointing at our dotfiles, nothing to do.
         if [[ -L "$target" && "$(readlink "$target")" == "$DOTFILES_DIR"* ]]; then
             return 0
         fi
@@ -53,7 +51,6 @@ backup_if_needed() {
     fi
 }
 
-# Symlink a source (inside dotfiles) into a target location.
 symlink_file() {
     local source_rel="$1"   # relative to DOTFILES_DIR
     local target="$2"       # absolute path
@@ -70,7 +67,7 @@ symlink_file() {
     ok "linked $target -> $source_rel"
 }
 
-# Symlink an entire directory's contents (not the dir itself).
+# sym directories contents
 sync_dir() {
     local source_dir="$DOTFILES_DIR/$1"
     local target_dir="$2"
@@ -103,7 +100,7 @@ log "dotfiles dir: $DOTFILES_DIR"
 log "backup dir:   $BACKUP_DIR"
 
 main() {
-    # 1. Configs under ~/.config ------------------------------------------------
+    # under ~/.config ------------------------------------------------
     if ask_yn "Symlink ~/.config/* from dotfiles?"; then
         log "Linking configs..."
         for cfg in "$DOTFILES_DIR/config"/*; do
@@ -114,7 +111,7 @@ main() {
         done
     fi
 
-    # Special case: hyprlax/config.toml is a symlink to sets/default.toml
+    # hyprlax/config.toml is a symlink to sets/default.toml - other case
     if [[ -d "$DOTFILES_DIR/config/hyprlax" ]]; then
         if ask_yn "Create hyprlax config.toml symlink -> sets/default.toml?"; then
             backup_if_needed "$HOME/.config/hyprlax/config.toml"
@@ -123,7 +120,7 @@ main() {
         fi
     fi
 
-    # 2. Home dotfiles ----------------------------------------------------------
+    # .dotfiles ----------------------------------------------------------
     if ask_yn "Symlink home dotfiles (.bashrc, .bash_profile, etc.)?"; then
         log "Linking home files..."
         for f in "$DOTFILES_DIR/home"/.[!.]* "$DOTFILES_DIR/home"/*; do
@@ -135,7 +132,7 @@ main() {
         done
     fi
 
-    # 3. Wallpapers -------------------------------------------------------------
+    # wallpaper images and presets-------------------------------------------------------------
     if ask_yn "Copy wallpapers to ~/Pictures/?"; then
         log "Copying wallpapers..."
         for wset in Wallpapers WallpaperPresets "Non-themed wallpapaers"; do
@@ -156,7 +153,7 @@ main() {
         done
     fi
 
-    # 5. Packages ---------------------------------------------------------------
+    # packages, not sure if this will be required for existing file types already installed in the config---------------------------------------------------------------
     install_packages
 }
 
@@ -164,10 +161,8 @@ install_packages() {
     if ask_yn "Install packages from package lists? (pacman, yay/AUR, flatpak, pip)"; then
         log "Installing packages..."
 
-        # pacman (official repos)
         if [[ -f "$DOTFILES_DIR/packages/pacman.txt" ]]; then
             if ask_yn "Install pacman packages from packages/pacman.txt?"; then
-                # Extract package names (strip versions)
                 mapfile -t pkgs < <(awk '{print $1}' "$DOTFILES_DIR/packages/pacman.txt")
                 if command -v sudo >/dev/null 2>&1; then
                     sudo pacman -S --needed --noconfirm "${pkgs[@]}" 2>/dev/null || \
@@ -180,7 +175,6 @@ install_packages() {
             fi
         fi
 
-        # AUR via yay
         if [[ -f "$DOTFILES_DIR/packages/aur.txt" ]] && command -v yay >/dev/null 2>&1; then
             if ask_yn "Install AUR packages from packages/aur.txt with yay?"; then
                 mapfile -t aur_pkgs < <(awk '{print $1}' "$DOTFILES_DIR/packages/aur.txt")
@@ -190,14 +184,12 @@ install_packages() {
             fi
         fi
 
-        # Flatpak
         if [[ -f "$DOTFILES_DIR/packages/flatpak.txt" ]] && command -v flatpak >/dev/null 2>&1; then
             if ask_yn "Install flatpaks from packages/flatpak.txt?"; then
                 warn "Flatpak installs must be done manually — see packages/flatpak.txt"
             fi
         fi
 
-        # pip
         if [[ -f "$DOTFILES_DIR/packages/pip.txt" ]]; then
             if ask_yn "Install pip packages from packages/pip.txt?"; then
                 mapfile -t pip_pkgs < <(awk 'NR>1 && NF>1 {print $1}' "$DOTFILES_DIR/packages/pip.txt")
@@ -211,21 +203,15 @@ install_packages() {
 
 main
 
-# 6. Finished ---------------------------------------------------------------
-log "Done!"
-ok "Backups stored at: $BACKUP_DIR"
+# completed ---------------------------------------------------------------
+log "finished bro!"
+ok "backups are all stored at: $BACKUP_DIR"
 echo
-echo "Next steps:"
-echo "  1. Log out and back in (or restart Hyprland) for changes to take effect."
-echo "  2. Check ~/.config/hypr/hyprland.lua — monitor name 'eDP-1' is hardware-specific."
-echo "  3. Check ~/.config/waybar/config.jsonc — hwmon path and interface name may differ."
-echo "  4. fastfetch config references ~/Pictures/fastfetch-ascii-art.png — confirm it exists."
-echo "  5. Spicetify binary (~11MB) was NOT included — reinstall from spicetify-cli."
+echo "what to do next:"
+echo "  Restart hyprland to see the changes"
+echo "  Check ~/.config/hypr/hyprland.lua — monitor name 'eDP-1' is hardware-specific, could result in black screen if your screen is named something else, search up how to force change it"
+echo "  Check ~/.config/waybar/config.jsonc — hwmon path and interface name may differ"
+echo "  fastfetch config references ~/Pictures/fastfetch-ascii-art.png — confirm it exists - THIS ISNT REQUIRED IS JUST FOR THE VISUALS"
+echo "  Spicetify -> install it from spicetify-cli."
+echo  " TAKE A PHOTO OF THIS SO U KNOW WHAT TO CHECK "
 echo
-echo "To push this repo to GitHub:"
-echo "  cd ~/dotfiles"
-echo "  git init"
-echo "  git add ."
-echo "  git commit -m 'Initial dotfiles backup'"
-echo "  git remote add origin https://github.com/<your-username>/dotfiles.git"
-echo "  git push -u origin main"
